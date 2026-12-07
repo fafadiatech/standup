@@ -44,7 +44,7 @@ jobs:
       - name: Initialize bench
         run: |
           bench init --skip-redis-config-generation \
-                     --frappe-branch version-15 \
+                     --frappe-branch version-16 \
                      frappe-bench
           cd frappe-bench
           bench new-site test.localhost \

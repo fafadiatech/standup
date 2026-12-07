@@ -1,21 +1,21 @@
 # syntax=docker/dockerfile:1.4
 #
-# Custom ERPNext v15 image with the Standup application pre-installed.
+# Custom ERPNext v16 image with the Standup application pre-installed.
 #
 # Build manually:
-#   docker build --tag custom-erpnext:v15 .
+#   docker build --tag custom-erpnext:v16 .
 #
 # Or let docker compose handle it automatically:
 #   docker compose up --build -d
 
-FROM frappe/erpnext:v15
+FROM frappe/erpnext:v16.62.0
 
 USER frappe
 WORKDIR /home/frappe/frappe-bench
 
-# ── Fetch HRMS (version-15 branch) ───────────────────────────────────────────
+# ── Fetch HRMS (version-16 branch) ───────────────────────────────────────────
 # Shallow clone keeps the layer small; pip install -e wires up the package.
-RUN git clone --branch version-15 --depth 1 \
+RUN git clone --branch version-16 --depth 1 \
         https://github.com/frappe/hrms \
         apps/hrms && \
     /home/frappe/frappe-bench/env/bin/pip install \
@@ -68,7 +68,7 @@ data.setdefault(
     "hrms",
     {
         "is_repo": True,
-        "resolution": {"commit_hash": None, "branch": "version-15"},
+        "resolution": {"commit_hash": None, "branch": "version-16"},
         "required": [],
         "idx": next_idx,
         "version": "0.0.1",
@@ -89,5 +89,11 @@ apps_json.write_text(json.dumps(data, indent=4))
 EOF
 
 # ── Compile frontend assets ───────────────────────────────────────────────────
-RUN /home/frappe/frappe-bench/env/bin/bench build --app hrms || true
-RUN /home/frappe/frappe-bench/env/bin/bench build --app standup || true
+# `bench` from the frappe/erpnext base image lives at /usr/local/bin/bench (NOT
+# env/bin/bench, which only exists at container runtime after the entrypoint
+# provisions it). Using the wrong path made this silently exit 127 and the
+# `|| true` hid the failure — so HRMS/standup bundles & icon assets were never
+# baked into the image, which broke the desk (404 on the JS bundle caused an
+# infinite login redirect loop) once served by the nginx/frontend container.
+RUN /usr/local/bin/bench build --app hrms
+RUN /usr/local/bin/bench build --app standup

@@ -1,4 +1,4 @@
-# ERPNext v15 + Standup — full stack docker compose
+# ERPNext v16 + Standup — full stack docker compose
 #
 # First-time setup (run once after initial build):
 #   docker compose up --build -d
@@ -14,7 +14,7 @@
 #   docker compose down -v
 
 x-customizable-image: &customizable_image
-  image: custom-erpnext:v15
+  image: custom-erpnext:v16
   build:
     context: .
     dockerfile: Dockerfile
@@ -159,7 +159,7 @@ services:
         if "hrms" not in data:
             data["hrms"] = {
                 "is_repo": True,
-                "resolution": {"commit_hash": None, "branch": "version-15"},
+                "resolution": {"commit_hash": None, "branch": "version-16"},
                 "required": [],
                 "idx": next_idx,
                 "version": "0.0.1",

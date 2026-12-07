@@ -7,6 +7,20 @@ app_description = "Standup gives your workforce real-time access to ERPNext from
 app_email       = "sidharth@fafadiatech.com"
 app_license     = "MIT"
 app_version     = app_version
+app_logo_url    = "/assets/standup/images/standup-icon.png"
+app_home        = "/desk/standup"
+
+# Make Standup appear on the apps screen (the Desktop dashboard at /desk) with its
+# own icon tile, next to ERPNext / Frappe HR / Framework.
+add_to_apps_screen = [
+    {
+        "name": app_name,
+        "logo": "/assets/standup/images/standup-icon.png",
+        "title": app_title,
+        "route": app_home,
+        "sequence_id": 3,
+    }
+]
 
 # ─── Document Hooks ──────────────────────────────────────────────────────────
 # doc_events = {

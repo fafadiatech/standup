@@ -120,7 +120,7 @@ Track time against any task:
 
 | Layer | Technology |
 |---|---|
-| Backend | [Frappe](https://frappeframework.com/) v15 + [ERPNext](https://erpnext.com/) HRMS |
+| Backend | [Frappe](https://frappeframework.com/) v16 + [ERPNext](https://erpnext.com/) HRMS |
 | Mobile | Flutter 3.22+ (iOS & Android) |
 | Auth | Token-based (api_key + api_secret) via `flutter_secure_storage` |
 | State | Riverpod |

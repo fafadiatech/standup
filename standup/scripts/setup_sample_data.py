@@ -915,7 +915,7 @@ def _get_project_name(project_name: str) -> str | None:
 
 def _setup_projects(company: str) -> None:
     for project_name, description, status, priority, start_date, end_date in _PROJECTS:
-        # ERPNext v15 uses numeric autonames (PROJ-0001), so guard by project_name
+        # ERPNext v16 uses numeric autonames (PROJ-0001), so guard by project_name
         # field — not by doc name — to stay idempotent across reruns.
         if _get_project_name(project_name):
             _tag(f"Project '{project_name}'", "skip")
@@ -972,7 +972,7 @@ def _setup_tasks() -> None:
 
         # Wire the project link directly — skips on_update so no cache look-up.
         # Must use the doc name (PROJ-0001 style), not the human project_name,
-        # because ERPNext v15 uses numeric autonames for the Project DocType.
+        # because ERPNext v16 uses numeric autonames for the Project DocType.
         if project_name:
             project_doc_name = _get_project_name(project_name)
             if project_doc_name:
